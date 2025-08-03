@@ -1,11 +1,12 @@
 import React, { useContext } from 'react'
 import { useGeocoding } from '../hooks/useGeocoding'
 import { LocationContext } from '../context/location'
+import { searchWeather } from '../services/searchWeather'
 
 function ListLocations({ cities }) {
   const { location, setLocation } = useContext(LocationContext)
 
-  function handleOnClick(city) {
+  const handleOnClick = async (city) => {
     console.log(city)
     setLocation(prevState => ({
       ...prevState,
@@ -22,24 +23,25 @@ function ListLocations({ cities }) {
       }
     }))
 
-
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&daily=temperature_2m_max,temperature_2m_min,weather_code&hourly=temperature_2m&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`)
-      .then(res => res.json())
-      .then(data => {
-        console.log(data)
-        setLocation(prevState => ({
-          ...prevState,
-          loading: false,
-          weatherResult: data
-        }))
-      })
+    try {
+      const data = await searchWeather({ latitude: city.latitude, longitude: city.longitude })
+      console.log(data)
+      setLocation(prevState => ({
+        ...prevState,
+        loading: false,
+        weatherResult: data
+      }))
+    }
+    catch (error) {
+      console.log(error)
+    }
   }
 
   return (
     <ul>
       {
         cities.map(city => (
-          <li key={city.id} onClick={() => { handleOnClick(city) }}>
+          <li key={city.id} onClick={() => handleOnClick(city)}>
             <h3>{city.name}</h3>
             <p>{city.state}</p>
             <p>{city.country}</p>
