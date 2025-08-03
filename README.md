@@ -1,12 +1,68 @@
-# React + Vite
+# WeatherApp - Prueba Técnica
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una aplicación de clima desarrollada como parte de una prueba técnica.
 
-Currently, two official plugins are available:
+**Postulante:** Alexander Rodrigo Flores Guarachi
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📝 Descripción
 
-## Expanding the ESLint configuration
+WeatherApp es una aplicación web que permite a los usuarios buscar el pronóstico del tiempo para cualquier ciudad del mundo. Muestra las condiciones climáticas actuales y un pronóstico para los próximos 7 días. La interfaz es limpia, moderna y responsiva, construida con React y Tailwind CSS.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ Características
+
+-   **Búsqueda de Ciudades:** Busca y muestra una lista de ciudades que coinciden con la consulta del usuario.
+-   **Clima Actual:** Muestra la temperatura actual, la velocidad del viento y una descripción del clima con un ícono representativo.
+-   **Pronóstico Extendido:** Presenta el pronóstico del tiempo para los próximos 7 días, incluyendo temperaturas mínimas y máximas.
+-   **Diseño Responsivo:** La interfaz se adapta a diferentes tamaños de pantalla, mostrando una sola columna en dispositivos móviles y dos columnas en escritorios.
+-   **Interfaz Intuitiva:** Barra de búsqueda fija en la parte superior para un acceso rápido y una experiencia de usuario fluida.
+
+## 🚀 Tecnologías Utilizadas
+
+-   **Frontend:**
+    -   [React](https://reactjs.org/)
+    -   [Vite](https://vitejs.dev/)
+    -   [Tailwind CSS](https://tailwindcss.com/)
+-   **APIs:**
+    -   [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) para la búsqueda de ciudades.
+    -   [Open-Meteo Weather Forecast API](https://open-meteo.com/en/docs) para los datos del clima.
+
+## ⚙️ Instalación y Puesta en Marcha
+
+Sigue estos pasos para ejecutar el proyecto en tu entorno local:
+
+1.  **Clona el repositorio:**
+    ```bash
+    git clone https://github.com/tu-usuario/alexander_flores_prueba.git
+    cd alexander_flores_prueba
+    ```
+
+2.  **Instala las dependencias:**
+    ```bash
+    npm install
+    ```
+
+3.  **Ejecuta el servidor de desarrollo:**
+    ```bash
+    npm run dev
+    ```
+
+
+## 📂 Estructura del Proyecto
+
+El proyecto está organizado de la siguiente manera:
+
+```
+alexander_flores_prueba/
+├── public/
+│   └── weather.svg         # Favicon
+├── src/
+│   ├── components/         # Componentes de React reutilizables
+│   ├── context/            # Contexto de React para el manejo de estado
+│   ├── hooks/              # Hooks personalizados
+│   ├── services/           # Lógica para interactuar con APIs externas
+│   ├── App.jsx             # Componente principal de la aplicación
+│   ├── index.css           # Estilos de Tailwind CSS
+│   └── main.jsx            # Punto de entrada de la aplicación
+├── index.html
+├── package.json
+└── README.md

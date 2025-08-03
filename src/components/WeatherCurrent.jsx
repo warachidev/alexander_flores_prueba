@@ -32,7 +32,7 @@ function WeatherCurrent({ temperature, temperature_unit, wind_speed, wind_speed_
             </div>
 
             <div className="flex flex-col justify-center">
-                <p className='text-lg font-bold text-gray-800'>Resumen del día</p>
+                <p className='text-lg my-3 font-bold text-gray-800'>Resumen del día</p>
                 <div className="space-y-3" id="weather-list">
                     {weather_hourly.slice(0, 24).map((item, index) => (
                         <div className="bg-gray-50 rounded-xl p-3 flex items-center justify-between shadow-sm">
