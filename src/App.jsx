@@ -1,10 +1,12 @@
 import './App.css'
-import React, { useRef, useState } from 'react'
+import React, { useContext, useRef, useState } from 'react'
 import { Location } from './components/Location'
 import { useGeocoding } from './hooks/useGeocoding'
 import Weather from './components/Weather'
+import { LocationContext } from './context/location'
 function App() {
-  const { cities: mappedCities } = useGeocoding()
+  const { location, setLocation } = useContext(LocationContext)
+
 
   const inputRef = useRef()
 
@@ -13,8 +15,30 @@ function App() {
     const inputEl = inputRef.current
     const value = inputEl.value
     console.log(value)
+    console.log(location.loading, location.locationSelected)
+    setLocation(prevState => ({
+      ...prevState,
+      loading: true,
+      locationSelected: false,
+    }))
+
+    fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${value}&count=20&language=es&format=json`)
+      .then(res => res.json())
+      .then(data => {
+        console.log(data)
+        console.log(event.target.value)
+        setLocation(prevState => ({
+          ...prevState,
+          loading: false,
+          locationSelected: false,
+          geocodingResults: data.results
+        }))
+      })
   }
-  const [locationSelected, setLocationSelected] = useState(false)
+
+
+
+
   return (
     <>
       <form className='form' onSubmit={handleSubmit}>
@@ -29,10 +53,18 @@ function App() {
 
 
       <main>
-        {locationSelected
-          ? (<Weather />)
-          : (<Location cities={mappedCities} />)
+        {location.loading
+          ? (<p>Cargando...</p>)
+          : (
+            location.locationSelected
+              ? (<Weather />)
+              : (location.geocodingResults?.length > 0
+                ? (<Location />)
+                : (<p>No hay resultados</p>)
+              )
+          )
         }
+
 
       </main>
     </>

@@ -1,14 +1,19 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { getWeatherInfo } from '../services/getWeatherInfo';
+import { LocationContext } from '../context/location';
 
 function WeatherCurrent({ temperature, temperature_unit, wind_speed, wind_speed_unit, weather_code, weather_unit }) {
+    const { location, setLocation } = useContext(LocationContext)
     const temperatureRounded = Math.round(temperature);
     const weatherInfo = getWeatherInfo(weather_code);
-    
+
     return (
         <div className="bg-white shadow-lg rounded-3xl p-8 max-w-sm w-full">
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-2xl font-bold text-gray-800">Tarija, Bolivia</h1>
+                <div className='flex items-center'>
+                    <p className="text-3xl font-bold text-gray-800">{location.locationData.name}, {location.locationData.state} {location.locationData.country} </p>
+                    <img src={`https://flagsapi.com/${location.locationData.country_code}/flat/24.png`} alt={`Flag of ${location.locationData.country}`} style={{ borderRadius: '50%', width: '24px', height: '24px' }} />
+                </div>
             </div>
             <div className="text-center mb-10">
                 <p className="text-8xl font-thin text-gray-800 tracking-tight">{temperatureRounded}{temperature_unit}</p>

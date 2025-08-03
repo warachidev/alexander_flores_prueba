@@ -1,13 +1,15 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import WeatherCard from './WeatherCard';
 
 import respons from '../mocks/responseWeather.json'
 import WeatherCurrent from './WeatherCurrent';
+import { LocationContext } from '../context/location';
 
 export default function Weather() {
-    const weather = respons.current
-    const weather_unit = respons.current_units
-    const next_days = respons.daily
+    const { location, setLocation } = useContext(LocationContext)
+    const weather = location.weatherResult.current
+    const weather_unit = location.weatherResult.current_units
+    const next_days = location.weatherResult.daily
 
 
     const weatherData = [
