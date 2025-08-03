@@ -42,15 +42,15 @@ function ListLocations({ cities }) {
       {
         cities.map(city => (
           <li key={city.id} onClick={() => handleOnClick(city)}>
-            <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2 justify-between">
-              <div class="flex flex-col justify-center">
-                <p class="text-[#0d141c] text-base font-medium leading-normal line-clamp-1">{city.name}</p>
-                <p class="text-[#49709c] text-sm font-normal leading-normal line-clamp-2">{city.state}, {city.country}</p>
+            <div className="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2 justify-between cursor-pointer hover:bg-slate-100 transition-colors">
+              <div className="flex flex-col place-items-start">
+                <p className="text-[#0d141c] text-base font-medium leading-normal line-clamp-1">{city.name}</p>
+                <p className="text-[#49709c] text-sm font-normal leading-normal line-clamp-2">{city.state}, {city.country}</p>
               </div>
               <img
                 src={`https://flagsapi.com/${city.country_code}/flat/24.png`}
                 alt={`Flag of ${city.country}`}
-                style={{ borderRadius: '50%', width: '24px', height: '24px' }} />
+                className="rounded-full w-6 h-6" />
             </div>
           </li>
         ))
