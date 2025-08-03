@@ -7,7 +7,7 @@ export const searchWeather = async ({ latitude, longitude }) => {
         return weather
     }
     catch (error) {
-        throw new Error('Error searching movies', { error })
+        throw new Error('Error searching weather', { error })
     }
 
 }

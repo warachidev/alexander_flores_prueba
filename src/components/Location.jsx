@@ -4,7 +4,7 @@ import { LocationContext } from '../context/location'
 import { searchWeather } from '../services/searchWeather'
 
 function ListLocations({ cities }) {
-  const { location, setLocation } = useContext(LocationContext)
+  const { setLocation } = useContext(LocationContext)
 
   const handleOnClick = async (city) => {
     console.log(city)
@@ -52,13 +52,6 @@ function ListLocations({ cities }) {
                 alt={`Flag of ${city.country}`}
                 style={{ borderRadius: '50%', width: '24px', height: '24px' }} />
             </div>
-            {/*  <h3>{city.name}</h3>
-            <p>{city.state}</p>
-            <p>{city.country}</p>
-            <img
-              src={`https://flagsapi.com/${city.country_code}/flat/24.png`}
-              alt={`Flag of ${city.country}`}
-              style={{ borderRadius: '50%', width: '24px', height: '24px' }} /> */}
           </li>
         ))
       }

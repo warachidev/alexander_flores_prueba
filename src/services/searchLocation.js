@@ -7,6 +7,6 @@ export const searchLocation = async ({ search }) => {
         return locationList
     }
     catch (error) {
-        throw new Error('Error searching movies', { error })
+        throw new Error('Error searching locations', { error })
     }
 }
