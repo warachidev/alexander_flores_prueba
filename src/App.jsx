@@ -1,5 +1,5 @@
 import './App.css'
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { Location } from './components/Location'
 import { useGeocoding } from './hooks/useGeocoding'
 import Weather from './components/Weather'
@@ -14,7 +14,7 @@ function App() {
     const value = inputEl.value
     console.log(value)
   }
-
+  const [locationSelected, setLocationSelected] = useState(false)
   return (
     <>
       <form className='form' onSubmit={handleSubmit}>
@@ -29,8 +29,11 @@ function App() {
 
 
       <main>
-        <Location cities={mappedCities} />
-        <Weather />
+        {locationSelected
+          ? (<Weather />)
+          : (<Location cities={mappedCities} />)
+        }
+
       </main>
     </>
   )
